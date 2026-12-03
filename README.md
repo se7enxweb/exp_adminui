@@ -331,3 +331,5 @@ Legacy administration design, Copyright (C) eZ Systems AS, GPL-2.0; eZ Publish w
 that Exponential continues. Third-party libraries are included as Netgen Admin UI ships them: Font Awesome 4.4,
 Bootstrap 3.3.5, jQuery UI 1.11.4, Ace, Roboto and Material Icons. [NOTICE](NOTICE) has their copyrights and
 licenses.
+
+**Official status:** Officially Supported for Exponential 6.
