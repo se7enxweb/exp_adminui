@@ -9,6 +9,9 @@
  *  GK-01 - no adminui template loads the Maps API from maps.google.com or a protocol-relative address
  *  GK-02 - the edit template loads it inside an {if} that requires a non-empty ApiKey, key |trim|urlencode'd
  *  GK-03 - exp_adminui_gmaplocation.js sets no map up when google.maps is undefined
+ *  GK-04 - with the OpenStreetMap provider (ezgmaplocation 6.1.8 or later) the template loads Leaflet and
+ *          ezgmaplocation_map.js from the ezgmaplocation extension, hides the map and the buttons until the script runs,
+ *          and labels the address, latitude and longitude fields
  */
 
 $failures = 0;
@@ -41,6 +44,15 @@ gkCheck( (bool)preg_match( "#\{if and\( ezini_hasvariable\( 'GMapSettings', 'Api
 $js = (string)@file_get_contents( $root . '/design/adminui/javascript/exp_adminui_gmaplocation.js' );
 gkCheck( (bool)preg_match( "#function setUp\(\)\s*\{[^}]*typeof google === 'undefined' \|\| !google\.maps\s*\)\s*return;#", $js ),
          'GK-03 the script sets no map up without the API' );
+
+gkCheck( strpos( $tpl, "{include uri='design:ezgmaplocation/provider.tpl'}" ) !== false
+         && strpos( $tpl, "ezscript_require( array( 'exp::core', 'leaflet/leaflet.js', 'ezgmaplocation_map.js' ) )" ) !== false
+         && strpos( $tpl, "ezcss_require( array( 'leaflet/leaflet.css', 'ezgmaplocation.css' ) )" ) !== false
+         && strpos( $tpl, 'data-exp-gmaplocation="edit" hidden="hidden"' ) !== false
+         && substr_count( $tpl, '{if $gml_osm} hidden="hidden"{/if}' ) === 3
+         && strpos( $tpl, '<label class="sr-only" for="ezgml-address-{$attribute.id}">' ) !== false
+         && substr_count( $tpl, '<label for="ezcoa-' ) === 2,
+         'GK-04 the OpenStreetMap provider: Leaflet and ezgmaplocation_map.js, hidden until set up, labelled fields' );
 
 echo $failures ? "FAIL: $failures\n" : "PASS: all\n";
 exit( $failures ? 1 : 0 );

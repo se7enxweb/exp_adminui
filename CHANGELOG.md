@@ -3,6 +3,10 @@
 Releases of Exponential Admin UI (exp_adminui). Older releases are described on the
 [GitHub releases page](https://github.com/se7enxweb/exp_adminui/releases).
 
+## 1.0.0.66 (2026-12-13)
+
+- Added: The location field (ezgmaplocation) uses the OpenStreetMap map of ezgmaplocation 6.1.8 or later when its provider is OpenStreetMap (the default without a Google Maps key): a Leaflet map with a draggable marker, "Find address" and the address of a dragged point, through ezgmaplocation's own script. The map and its buttons stay hidden until the script runs, so without JavaScript the fields are the editor. The address, latitude and longitude fields are labelled.
+
 ## 1.0.0.63 (2026-11-12)
 
 - Updated: The pages a visitor sees before signing in look like the sign-in page: user/forgotpassword, user/success, user/activate and user/register have templates of their own in the adminui design (they were drawn with admin4's templates without admin4's stylesheets: no frame, full width, white buttons on white), and the sign-in page links "Forgot your password?" and "Register new account" when the visitor may open them. The placeholders and the register form's texts are readable on the dark background, and the register page loads jQuery for its field groups (before: "jQuery is not defined").
