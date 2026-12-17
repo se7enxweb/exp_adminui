@@ -33,6 +33,10 @@
 {/switch}
 
 
+{if eq( first_set( $compare_layout, '' ), 'languages' )}
+<div class="message-warning"><p>{'Comparing two translations is available in the admin4 design.'|i18n( 'design/admin/content/history' )|wash}</p></div>
+{/if}
+
 {def $page_limit   = 30
      $list_count   = fetch( 'content', 'version_count', hash( 'contentobject', $object ))}
 {* The breadcrumbs are moved into .path-edit-container by app.js. It sits inside the form: straight in the main area it
