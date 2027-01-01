@@ -5,7 +5,7 @@ Releases of Exponential Admin UI (exp_adminui). Older releases are described on 
 
 ## Unreleased
 
-- Updated: The default value of a text line takes up to 255 characters in the class editor (50 until now), as in the kernel's own form. It needs a database whose column `ezcontentclass_attribute.data_text1` has 255 characters: the kernel's database update widens it. With an older database a default of more than 50 characters ends in a database error, and the old value stays.
+- Updated: The default value of a text line takes up to 255 characters in the class editor on Exponential 6.0.15 or later, as in the kernel's own form. On an earlier version the form stays at 50 characters, which is what its database column holds.
 
 ## 1.0.0.67 (2026-12-19)
 
