@@ -3,7 +3,7 @@
 {* Default value. *}
 <div class="form-group">
     <label>{'Default value'|i18n( 'design/standard/class/datatype' )}:</label>
-    <input class="form-control" type="text" name="ContentClass_ezstring_default_value_{$class_attribute.id}" value="{$class_attribute.data_text1|wash}" size="30" maxlength="50" />
+    <input class="form-control" type="text" name="ContentClass_ezstring_default_value_{$class_attribute.id}" value="{$class_attribute.data_text1|wash}" size="30" maxlength="255" />
 </div>
 
 {* Maximum string length. *}

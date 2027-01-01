@@ -3,6 +3,10 @@
 Releases of Exponential Admin UI (exp_adminui). Older releases are described on the
 [GitHub releases page](https://github.com/se7enxweb/exp_adminui/releases).
 
+## Unreleased
+
+- Updated: The default value of a text line takes up to 255 characters in the class editor (50 until now), as in the kernel's own form. It needs a database whose column `ezcontentclass_attribute.data_text1` has 255 characters: the kernel's database update widens it. With an older database a default of more than 50 characters ends in a database error, and the old value stays.
+
 ## 1.0.0.67 (2026-12-19)
 
 - Updated: The layouts tab of the node view is named Exponential Platform Layouts (it read Netgen Layouts until 1.0.0.66). The tab only appears on Exponential Platform Legacy, where the Symfony layouts permission nglayouts:ui:access grants it. The tab identifier, its URL and the translation context of its tooltip stay as they were.
